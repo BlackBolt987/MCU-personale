@@ -31,6 +31,11 @@
 }
 #fase-1{padding-bottom:0}
 #fase-2{padding-top:clamp(36px,5vw,64px)}
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 24px;color:var(--muted);font:500 14px/1.5 var(--body)}
+.reader button,.reader select{background:#20222b;color:white;border:1px solid #444753;padding:10px 14px;border-radius:6px;max-width:100%;font:inherit;cursor:pointer}
+.reader .listen{background:var(--red);border-color:var(--red);font-weight:800}
+.reader button:disabled{opacity:.5;cursor:default}
+.reader select{min-width:0}
 </style>
 </head>
 <body><a class="skip" href="#fase-1">Salta ai film</a>
@@ -48,6 +53,7 @@
 </section>
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
+<script src="lettura.js"></script>
 <script src="film-updates.js?v=ant-man-wasp-story"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
@@ -160,7 +166,11 @@ function renderTimeline() {
   window.addEventListener('resize', updateControls);
   updateControls();
 }
-function closeDetail(focus=false){let prev=current;current=null;detail.hidden=true;grid.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-expanded','false');b.querySelector('.openline span').textContent='Apri scheda'});if(focus&&prev)grid.querySelector(`[data-id="${prev}"]`)?.focus();}
+let disposeReader;
+function closeDetail(focus=false){
+  disposeReader?.();
+  disposeReader = undefined;
+  let prev=current;current=null;detail.hidden=true;grid.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-expanded','false');b.querySelector('.openline span').textContent='Apri scheda'});if(focus&&prev)grid.querySelector(`[data-id="${prev}"]`)?.focus();}
 function formatStory(s){
  const lines=s.split(/\r?\n/);const out=[];let list=[],table=[];
  const heading=/^(?:\d+\.\s|Atto\s|Finale(?:\s|$)|Epilogo$|Battaglia finale$|Scen[ae] post-credit|Prima scena\s*[–—-])/i;
@@ -186,7 +196,10 @@ function openDetail(id) {
   grid = document.querySelector(phase === 2 ? '#films2' : '#films');
   grid.after(detail);
   current = id;
-  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>Antagonisti</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div></dl>`}</article></div>${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;detail.hidden=false;detail.querySelector('.close').addEventListener('click',()=>closeDetail(true));detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>Antagonisti</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div></dl>`}</article></div>${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;if (!f.comingSoon && f.story) {
+    disposeReader = setupReader(detail.querySelector('.reading'), f);
+  }
+  detail.hidden=false;detail.querySelector('.close').addEventListener('click',()=>closeDetail(true));detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
 render();
 renderTimeline();
 document.querySelectorAll('.films').forEach(container => {
