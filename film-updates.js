@@ -31,5 +31,80 @@ window.MCU_FILM_UPDATES = {
     "comingSoon": false,
     "story": "ATTO I – La nascita di Ant-Man\nNel 1989, durante gli ultimi anni della Guerra Fredda, l'Unione Sovietica ottiene una crescente superiorità militare grazie ad Alexei Shostakov, conosciuto come Red Guardian, un super soldato sovietico capace di compromettere numerose operazioni americane.\n\nPer contrastare questa minaccia, Howard Stark e Peggy Carter incaricano lo S.H.I.E.L.D. di riprendere le ricerche sul siero del super soldato, affidando il progetto al brillante scienziato Hank Pym.\n\nDurante gli esperimenti sugli animali, anche grazie ad alcuni suggerimenti di Hank McCoy, Pym scopre che un composto sperimentale è in grado di ridurre le dimensioni degli organismi senza alterarne la massa e la forza.\n\nHank presenta la scoperta a Howard Stark, illustrandogli le potenzialità militari di una tecnologia che potrebbe permettere di trasportare un intero esercito all'interno di un singolo aereo. Howard decide di finanziare le ricerche, portando alla creazione delle particelle Pym.\n\nImpaziente di verificare la propria invenzione, Hank sperimenta le particelle su sé stesso, rimpicciolendosi fino alle dimensioni di un insetto. Tuttavia, il dispositivo di ritorno smette di funzionare e Hank si ritrova costretto a sopravvivere all'attacco di una colonia di formiche. Soltanto grazie all'intervento di sua moglie Janet Van Dyne, brillante scienziata e stilista, riesce a ripristinare le proprie dimensioni.\n\nAffascinato dal comportamento delle formiche, Hank sviluppa un casco dotato di antenne che gli permettono di comunicare con loro, coordinarle e utilizzarle come mezzo di trasporto. Janet realizza invece un costume capace di adattarsi ai cambiamenti dimensionali.\n\nDurante ulteriori esperimenti, i due scoprono che rimpicciolirsi oltre la soglia subatomica potrebbe condurre a una dimensione sconosciuta dalla quale non esiste ancora un metodo di ritorno.\n\nJanet introduce quindi un regolatore di sicurezza nel costume.\n\nNasce così Ant-Man.\nATTO II – La superiorità sovietica\nAlcuni agenti sovietici infiltrati negli Stati Uniti fanno irruzione nel laboratorio di Hank, minacciandolo e chiedendogli di consegnare la formula del siero del super soldato, ignorando l'esistenza delle particelle Pym.\n\nHank utilizza il proprio costume e le formiche per sconfiggere gli aggressori, dimostrando per la prima volta l'efficacia della sua tecnologia in combattimento.\n\nDopo aver informato lo S.H.I.E.L.D., Hank decide di partecipare personalmente a una missione militare. Nonostante l'opposizione iniziale di Howard e Peggy, riesce a convincerli delle proprie capacità.\n\nLo S.H.I.E.L.D. organizza un'operazione clandestina in Vietnam, dove l'Unione Sovietica possiede un'installazione militare segreta destinata allo sviluppo di missili. Un'ingegnera sovietica, Irina Volkov, ha contattato gli americani per denunciare le attività illegali del generale Viktor Sokolov e ottenere protezione per sé e per i propri colleghi.\n\nDurante la missione, Hank conosce John Walker, un giovane soldato americano dotato di straordinarie capacità di combattimento e profondamente ispirato dalle imprese di Captain America.\n\nLa squadra riesce a infiltrarsi nell'installazione, ma durante l'estrazione viene intercettata da Red Guardian.\n\nAlexei sconfigge facilmente Walker. Hank interviene e inizialmente riesce a mettere in difficoltà il super soldato grazie ai suoi cambiamenti dimensionali. Tuttavia, Red Guardian sfrutta la propria esperienza militare, individua le debolezze di Ant-Man e danneggia il regolatore del suo costume, sconfiggendolo violentemente.\n\nWalker riesce a recuperare Hank e la squadra si ritira, salvando Irina ma lasciando alcuni ingegneri nelle mani dei sovietici.\n\nMentre Hank si riprende dalle ferite, Irina rivela che Sokolov ha ricevuto l'ordine di interrompere il programma missilistico, ma intende proseguirlo illegalmente per impedire la distensione tra Stati Uniti e Unione Sovietica.\n\nJanet, comprendendo che Hank non può affrontare nuovamente Red Guardian da solo, completa un secondo costume dotato di ali artificiali, sistemi di volo ed emissioni energetiche.\n\nDopo essersi addestrata nell'utilizzo delle particelle Pym, assume l'identità di Wasp.\nATTO III – Il sacrificio di Wasp\nHank, nonostante non sia ancora completamente guarito, torna in missione insieme a Janet.\n\nI due si infiltrano nell'installazione sovietica e scoprono il vero piano di Sokolov: lanciare un missile contro un porto vietnamita, eliminando gli ingegneri prigionieri, distruggendo le prove delle proprie attività illegali e attribuendo la responsabilità dell'attacco agli Stati Uniti.\n\nL'obiettivo del generale è provocare una crisi internazionale e impedire la fine della Guerra Fredda.\n\nAnt-Man e Wasp vengono intercettati da Red Guardian, ma questa volta, grazie alla loro collaborazione, riescono a contrastarlo. Mostrandogli le prove del complotto, gli fanno comprendere che Sokolov è disposto a sacrificare anche lui e numerosi cittadini innocenti.\n\nAlexei decide di ribellarsi al generale e collaborare con gli americani, rimanendo comunque fedele alla propria patria.\n\nScoperto il tradimento, Sokolov ordina il lancio del missile.\n\nHank e Janet raggiungono insieme il missile prima del decollo, tentando di accedere al sistema interno di sicurezza per deviarne la traiettoria. Tuttavia, il compartimento è completamente sigillato e l'unica possibilità è rimpicciolirsi oltre la soglia subatomica.\n\nHank tenta di sacrificarsi, ma il nuovo regolatore del suo costume gli impedisce di superare quella soglia. Janet, il cui costume dispone ancora di un regolatore disattivabile manualmente, comprende di essere l'unica a poter fermare il missile.\n\nNonostante le suppliche del marito, Janet disattiva il regolatore, riuscendo ad attivare il sistema di sicurezza e a deviare il missile verso il mare.\n\nContinuando a rimpicciolirsi, Janet scompare nel Regno Quantico.\n\nHank viene recuperato dalla squadra americana, ma perde sua moglie.\n\nGrazie al sacrificio di Wasp, alla collaborazione di Red Guardian e alle prove raccolte, gli Stati Uniti ottengono un'importante vittoria strategica nella Guerra Fredda. Sokolov viene arrestato e il programma missilistico viene definitivamente smantellato.\n\nRed Guardian rifiuta la possibilità di disertare e torna in Unione Sovietica, dove viene imprigionato per insubordinazione e collaborazione con il nemico.\n\nJohn Walker viene decorato per il suo servizio, ma la sconfitta contro Red Guardian alimenta in lui il desiderio di diventare un super soldato.\nFINALE – L'abbandono dello S.H.I.E.L.D.\nTornato negli Stati Uniti, Hank è devastato dalla perdita di Janet. Diventa sempre più solitario, irascibile e ossessionato dalla ricerca di un metodo per raggiungere il Regno Quantico.\n\nLa situazione peggiora quando scopre che lo S.H.I.E.L.D. sta cercando segretamente di replicare la formula delle particelle Pym per creare un'intera unità militare.\n\nFurioso, Hank affronta Howard Stark e Peggy Carter. Nonostante Howard sostenga che la tecnologia potrebbe garantire la sicurezza degli Stati Uniti, Hank considera estremamente pericoloso trasformare la propria invenzione in un'arma utilizzabile su larga scala.\n\nSentendosi tradito e ancora profondamente segnato dalla perdita di Janet, Hank recupera le proprie ricerche originali e abbandona definitivamente lo S.H.I.E.L.D., promettendo di non condividere mai più la formula delle particelle Pym.\n\nNell'ultima scena, Hank torna nel proprio laboratorio, osserva una fotografia di sua moglie e avvia un nuovo progetto:\n\nQUANTUM REALM – RECOVERY PROJECT\n\nIl suo unico obiettivo diventa ritrovare Janet.",
     "credits": "SCENA POST-CREDIT – Il primo Vendicatore\nNell'inverno del 1989, una spedizione nell'Artico individua sotto i ghiacci i resti di un velivolo risalente alla Seconda guerra mondiale.\n\nLo S.H.I.E.L.D. prende il controllo delle operazioni e recupera il corpo congelato di Steve Rogers.\n\nHoward Stark e Peggy Carter raggiungono la struttura dove viene conservato il corpo. Gli strumenti medici rilevano deboli segnali vitali.\n\nHoward si volta verso Peggy e pronuncia poche parole:\n\n«È ancora vivo.»\n\nPeggy osserva commossa Steve Rogers, ancora addormentato dopo oltre quarant'anni.\n\nSchermo nero.\n\nCAPTAIN AMERICA WILL RETURN"
+  },
+  hawkeye: {
+    year: '1993',
+    period: '1993',
+    setting: 'Stati Uniti, 1993',
+    genre: 'Azione, thriller criminale, dramma psicologico',
+    duration: '2 ore e 14 minuti',
+    heroes: 'Clint Barton / Hawkeye',
+    villains: 'Jacques Duquesne / Swordsman, AIM',
+    support: 'Barney Barton, Daniel Mercer',
+    comingSoon: false,
+    story: `ATTO I – Una nuova vita
+Clint Barton è un uomo triste, solitario e privo di ambizioni. Segnato dalle violenze subite durante l'infanzia e dalla morte del padre, vive svolgendo lavori occasionali, mantenendo un rapporto conflittuale con suo fratello maggiore Barney, che cerca inutilmente di aiutarlo.
+
+Un giorno, Clint trova lavoro presso un circo itinerante, dove conosce Jacques Duquesne, un artista conosciuto come Swordsman, esperto nell'utilizzo delle armi bianche e nel tiro con l'arco.
+
+Notando le straordinarie capacità naturali di Clint, Jacques decide di prenderlo sotto la propria protezione, insegnandogli a combattere e a utilizzare l'arco.
+
+Con il passare dei mesi, Clint diventa un arciere eccezionale, superando persino il proprio maestro e iniziando a esibirsi al circo con il nome di Hawkeye.
+
+Tra i due nasce un profondo rapporto, simile a quello tra padre e figlio. Grazie a Jacques, Clint ritrova la felicità, la fiducia in se stesso e uno scopo nella vita.
+
+Jacques gli propone inoltre di accompagnarlo in alcuni incarichi privati, apparentemente innocui, attraverso i quali Clint riesce a guadagnarsi da vivere sfruttando le proprie capacità.
+
+ATTO II – Il tradimento
+Dopo diversi mesi di collaborazione, Jacques affida a Clint un incarico particolarmente importante: recuperare alcuni documenti sottratti da Daniel Mercer, un ex impiegato di una società di trasporti, accusato di voler ricattare il proprio datore di lavoro.
+
+Clint riesce a conquistare la fiducia di Daniel grazie a un furto organizzato segretamente da Jacques. Tuttavia, conoscendolo meglio, comincia a dubitare della versione raccontata dal suo maestro.
+
+Daniel gli rivela di aver scoperto alcune attività sospette all'interno della società e di aver conservato dei documenti per denunciare quanto accaduto. Su questi compare ripetutamente il nome di una misteriosa associazione segreta: **AIM**.
+
+Quando Jacques raggiunge il deposito in cui sono custoditi i documenti, Daniel lo riconosce come l'uomo che lo aveva precedentemente minacciato.
+
+Swordsman, ormai scoperto, confessa di lavorare per l'AIM e rivela a Clint che il suo vero obiettivo è sempre stato quello di addestrarlo e reclutarlo all'interno dell'associazione.
+
+Clint comprende che tutti gli incarichi svolti fino a quel momento erano stati commissionati dall'AIM e che Jacques aveva sfruttato la sua solitudine e il suo bisogno di affetto per manipolarlo.
+
+Nonostante ciò, Jacques ammette di aver sviluppato un autentico sentimento paterno nei suoi confronti e cerca di convincerlo a unirsi definitivamente all'associazione.
+
+Clint, profondamente ferito dal tradimento, rifiuta. Quando Jacques tenta di eliminare Daniel e recuperare i documenti, Clint si frappone tra i due.
+
+ATTO III – L'ultima lezione
+Ha inizio un violento combattimento tra Hawkeye e Swordsman. Jacques possiede un netto vantaggio nel combattimento ravvicinato, conoscendo perfettamente le tecniche che lui stesso ha insegnato a Clint.
+
+Clint riesce però a sfruttare la propria superiorità nel tiro con l'arco, mettendo in difficoltà il maestro e offrendogli la possibilità di arrendersi.
+
+Jacques rifiuta e tenta di raggiungere Daniel, convinto che Clint non sarà mai capace di uccidere l'uomo che considera un padre.
+
+Costretto a scegliere, Clint scaglia una freccia che ferisce mortalmente Jacques.
+
+Disperato, Clint abbandona l'arco e cerca di salvare il proprio maestro. Prima di morire tra le sue braccia, Jacques gli confessa di essere sempre stato fiero di lui.
+
+Clint scoppia in lacrime, consapevole di aver ucciso l'unica persona che fosse riuscita a renderlo veramente felice.
+
+Daniel consegna i documenti alle autorità, che avviano un'indagine senza però riuscire a scoprire la vera natura dell'AIM.
+
+Dopo aver partecipato al funerale di Jacques, Clint si riconcilia con suo fratello Barney e comincia a raccogliere tutte le informazioni relative agli incarichi svolti insieme al maestro.
+
+Clint decide di dedicare la propria vita alla ricerca e alla distruzione dell'AIM, ritenendola responsabile di ciò che è accaduto.
+
+Conserva l'arco regalatogli da Jacques e il nome di Hawkeye, ma **non diventa un supereroe**. È ancora un uomo tormentato dal proprio passato, mosso dal dolore, dal senso di colpa e dal desiderio di vendetta.`,
+    credits: `SCENA POST-CREDIT – Il Cubo Cosmico
+In un laboratorio segreto, il **Barone Wolfgang von Strucker, capo dell'AIM**, viene raggiunto da uno scienziato.
+
+«Barone, ce l'abbiamo fatta.»
+
+Lo scienziato apre una camera di sicurezza, rivelando un cubo luminoso che emana un'intensa energia azzurra.
+
+**L'AIM è riuscita a ricreare il Cubo Cosmico.**
+
+Strucker osserva il cubo con un sorriso e pronuncia:
+
+«Adesso possiamo iniziare.»
+
+Lo schermo diventa nero.`
   }
 };
