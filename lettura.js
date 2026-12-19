@@ -12,11 +12,41 @@ function setupReader(section, film) {
     <button type="button" class="listen">▶ Ascolta</button>
     <button type="button" class="stop" disabled>Ferma</button>
     <select aria-label="Voce italiana"></select>
+    <label>Tono <select name="pitch">
+      <option value="0.8">Grave</option>
+      <option value="1" selected>Normale</option>
+      <option value="1.2">Acuto</option>
+    </select></label>
+    <label>Velocità <select name="rate">
+      <option value="0.8">0,8×</option>
+      <option value="0.9">0,9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1,15×</option>
+      <option value="1.3">1,3×</option>
+    </select></label>
     <span role="status"></span>`;
   const listen = panel.querySelector('.listen');
   const stop = panel.querySelector('.stop');
   const voices = panel.querySelector('select');
   const status = panel.querySelector('[role=status]');
+  const pitch = panel.querySelector('[name=pitch]');
+  const rate = panel.querySelector('[name=rate]');
+  for (const control of [pitch, rate]) {
+    const key = 'mcu-' + control.name;
+    try {
+      const saved = localStorage.getItem(key);
+      if (Array.from(control.options).some(option => option.value === saved)) {
+        control.value = saved;
+      }
+    } catch {}
+    control.onchange = () => {
+      try { localStorage.setItem(key, control.value); } catch {}
+      if (active) {
+        cancel();
+        speak();
+      }
+    };
+  }
   function updateVoices() {
     const selected = voices.value || localStorageVoice();
     voices.replaceChildren(new Option('Italiano · voce predefinita', ''));
@@ -63,6 +93,8 @@ function setupReader(section, film) {
     const start = offset;
     const utterance = new SpeechSynthesisUtterance(chunks[index].slice(start));
     utterance.lang = 'it-IT';
+    utterance.pitch = Number(pitch.value);
+    utterance.rate = Number(rate.value);
     const voice = synth.getVoices().find(v => v.voiceURI === voices.value);
     if (voice) utterance.voice = voice;
     active = utterance;
