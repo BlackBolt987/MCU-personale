@@ -36,8 +36,6 @@ window.MCU_FILM_UPDATES = {
     year: '1993',
     period: '1993',
     setting: 'Stati Uniti, 1993',
-    genre: 'Azione, thriller criminale, dramma psicologico',
-    duration: '2 ore e 14 minuti',
     heroes: 'Clint Barton / Hawkeye',
     villains: 'Jacques Duquesne / Swordsman, AIM',
     support: 'Barney Barton, Daniel Mercer',
