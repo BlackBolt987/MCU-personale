@@ -54,7 +54,7 @@
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
 <script src="lettura.js?v=tono-1"></script>
-<script src="film-updates.js?v=apocalypse-cast"></script>
+<script src="film-updates.js?v=reborn-1993"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
 const films = [
@@ -142,9 +142,14 @@ const timelineEvents = [
   ["Inverno 1989", [
     "Lo S.H.I.E.L.D. recupera Steve Rogers dai ghiacci dell’Artico. Howard Stark e Peggy Carter scoprono che è ancora vivo."
   ]],
+  ["1991", [
+    "Un soldato misterioso manda fuori strada l’auto di Howard e Maria Stark e uccide entrambi."
+  ]],
   ["1993", [
     "Clint Barton impara a tirare con l’arco al circo e prende il nome di Hawkeye. Per salvare Daniel Mercer, ferisce a morte il suo maestro, Swordsman.",
-    "Clint si mette sulle tracce dell’AIM. In un laboratorio segreto, il barone von Strucker scopre che i suoi scienziati hanno ricreato il Cubo Cosmico."
+    "Clint si mette sulle tracce dell’AIM. In un laboratorio segreto, il barone von Strucker scopre che i suoi scienziati hanno ricreato il Cubo Cosmico.",
+    "Steve Rogers si risveglia e torna a combattere come Captain America. Con Clint Barton affronta l’A.I.M.",
+    "Dopo la sconfitta dell’A.I.M., lo S.H.I.E.L.D. recupera il Cubo Cosmico e recluta Clint Barton."
   ]]
 ];
 
@@ -177,14 +182,14 @@ function closeDetail(focus=false){
   let prev=current;current=null;detail.hidden=true;grid.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-expanded','false');b.querySelector('.openline span').textContent='Apri scheda'});if(focus&&prev)grid.querySelector(`[data-id="${prev}"]`)?.focus();}
 function formatStory(s){
  const lines=s.split(/\r?\n/);const out=[];let list=[],table=[];
- const heading=/^(?:\d+\.\s|Atto\s|Finale(?:\s|$)|Epilogo$|Battaglia finale$|Scen[ae] post-credit|Prima scena\s*[–—-])/i;
+ const heading=/^(?:\d+\.\s|Atto\s|Finale(?:\s|$)|Epilogo$|Battaglia finale$|(?:(?:Prima|Seconda) scena|Scen[ae]) post-credit|Prima scena\s*[–—-])/i;
  const flushList=()=>{if(list.length){out.push('<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');list=[];}};
  const flushTable=()=>{if(table.length){out.push('<div class="storytablewrap"><table class="storytable"><thead><tr>'+table[0].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+table.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');table=[];}};
  for(const raw of lines){const line=raw.trim();if(!line){flushList();flushTable();continue;}
   if(line.startsWith('- ')){flushTable();list.push(line.slice(2));continue;}
   if(raw.includes('\t')){flushList();table.push(raw.split('\t').map(x=>x.trim()));continue;}
   flushList();flushTable();
-  if(line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
+  if(line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
   else if(heading.test(line)){let label=line.replace(/^ATTO\s+([IVX]+)\s*[—–-]\s*/,'Atto $1 — ').replace(/^Atto\s+([1-4])\s*[—–-]\s*/,(_,n)=>'Atto '+['','I','II','III','IV'][+n]+' — ').replace(/^FINALE\s*[—–-]\s*/,'Finale — ');out.push('<h5 class="storyheading"><strong>'+esc(label)+'</strong></h5>');}
   else{const dialogue=/^(?:[\wÀ-ÿ ]{1,35}:\s*«|«)/.test(line.replace(/\*\*/g,''));out.push('<p'+(dialogue?' class="storydialogue"':'')+'>'+esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>');}
  }
@@ -200,7 +205,7 @@ function openDetail(id) {
   grid = document.querySelector(phase === 2 ? '#films2' : '#films');
   grid.after(detail);
   current = id;
-  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>Antagonisti</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div></dl>`}</article></div>${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;if (!f.comingSoon && f.story) {
+  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>${f.secondaryVillains?'Antagonisti principali':'Antagonisti'}</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div>${f.secondaryVillains?`<div><dt>Antagonisti secondari</dt><dd>${esc(f.secondaryVillains)}</dd></div>`:''}</dl>`}</article></div>${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;if (!f.comingSoon && f.story) {
     disposeReader = setupReader(detail.querySelector('.reading'), f);
   }
   detail.hidden=false;detail.querySelector('.close').addEventListener('click',()=>closeDetail(true));detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
