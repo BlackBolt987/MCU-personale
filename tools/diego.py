@@ -13,17 +13,17 @@ lookup={k.casefold():v for k,v in names.items()}
 pattern=re.compile(r"(?<!\w)(?:"+'|'.join(map(re.escape,sorted(names,key=len,reverse=True)))+r")(?!\w)",re.I)
 sem=asyncio.Semaphore(3)
 def prepare(text):
- text=text.replace('**','').replace('â€™',"'").replace('|',', ')
+ text=text.replace('**','').replace('’',"'").replace('|',', ')
  text=re.sub(r'(?im)^atto +([ivx]+)\b',lambda m:'Atto '+{'i':'primo','ii':'secondo','iii':'terzo','iv':'quarto','v':'quinto'}.get(m[1].lower(),m[1]),text)
- for acronym,voice in [('SHIELD','ScÃ¬ld'),('AIM','Ãˆim'),('MODOK','MÃ²dok'),('HYDRA','ÃŒdra')]:
-  text=re.sub(r'(?<!\w)'+r'\.?'.join(acronym)+r'(?!\w)\.?',lambda m:voice+('.' if m[0].endswith('.') and re.match(r'[ \t]*(?:[A-ZÃ€-Ãœ]|\n|$)',text[m.end():]) else ''),text)
+ for acronym,voice in [('SHIELD','Scìld'),('AIM','Èim'),('MODOK','Mòdok'),('HYDRA','Ìdra'),('CIA','Cìa')]:
+  text=re.sub(r'(?<!\w)'+r'\.?'.join(acronym)+r'(?!\w)\.?',lambda m:voice+('.' if m[0].endswith('.') and re.match(r'[ \t]*(?:[A-ZÀ-Ü]|\n|$)',text[m.end():]) else ''),text)
  text=pattern.sub(lambda m:lookup[m[0].casefold()],text)
  chunks=[]
  for line in text.splitlines():
-  line=re.sub(r'^[-â€¢]\s*','',line.strip()).replace(' â€“ ', ', ').replace(' â€” ', ', ')
+  line=re.sub(r'^[-•]\s*','',line.strip()).replace(' – ', ', ').replace(' — ', ', ')
   if not line: continue
-  if line[-1] not in '.!?â€¦:;':line+='.'
-  for sentence in re.split(r'(?<=[.!?â€¦])\s+',line):
+  if line[-1] not in '.!?…:;,':line+='.'
+  for sentence in re.split(r'(?<=[.!?…])\s+',line):
    if chunks and len(chunks[-1])+len(sentence)<1050:chunks[-1]+=' '+sentence
    else:chunks.append(sentence)
  return chunks
