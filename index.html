@@ -31,11 +31,23 @@
 }
 #fase-1{padding-bottom:0}
 #fase-2{padding-top:clamp(36px,5vw,64px)}
-.reader{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 24px;color:var(--muted);font:500 14px/1.5 var(--body)}
-.reader button,.reader select{background:#20222b;color:white;border:1px solid #444753;padding:10px 14px;border-radius:6px;max-width:100%;font:inherit;cursor:pointer}
-.reader .listen{background:var(--red);border-color:var(--red);font-weight:800}
-.reader button:disabled{opacity:.5;cursor:default}
-.reader select{min-width:0}
+.reader{margin:12px 0 28px;padding:18px 20px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font:600 14px/1.35 var(--body)}
+.voicebar,.voiceprogress{display:flex;align-items:center;gap:12px}
+.voicename{margin-right:auto;display:grid;gap:2px}
+.voicename small{color:var(--muted);font:800 10px var(--body);letter-spacing:.13em}
+.voicename strong{font:700 26px/1 var(--display);text-transform:uppercase}
+.reader button,.reader select{cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;min-height:40px;padding:0 10px;font:inherit;color-scheme:dark}
+.reader .listen{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;background:var(--red);color:white;padding:0}
+.reader svg{width:24px;fill:currentColor}
+.reader :disabled{opacity:.5;cursor:default}
+.reader :focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.reader button:enabled:hover{filter:brightness(1.25)}
+.voiceprogress{margin-top:10px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.voiceprogress input{flex:1;min-width:0;height:26px;margin:0;cursor:pointer;accent-color:var(--red);appearance:none;background:linear-gradient(to right,var(--red) var(--pos,0%),#414249 var(--pos,0%)) center/100% 4px no-repeat}
+.voiceprogress input::-webkit-slider-thumb{appearance:none;background:var(--text);width:13px;height:13px;border-radius:50%}
+.reader [role=status]:not(:empty){margin-top:6px;color:var(--muted);font-size:13px}
+@media(max-width:480px){.reader{padding:12px}.voicebar{gap:7px;flex-wrap:wrap}.reader select,.reader .stop{padding:0 6px;font-size:12px}.reader .listen{flex-basis:42px;height:42px}.voicename small{font-size:9px;letter-spacing:.06em}}
+
 </style>
 </head>
 <body><a class="skip" href="#fase-1">Salta ai film</a>
@@ -53,7 +65,7 @@
 </section>
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
-<script src="lettura.js?v=diego-1"></script>
+<script src="lettura.js?v=diego-2"></script>
 <script src="film-updates.js?v=reborn-antagonisti"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
