@@ -48,6 +48,11 @@
 .reader [role=status]:not(:empty){margin-top:6px;color:var(--muted);font-size:13px}
 @media(max-width:480px){.reader{padding:12px}.voicebar{gap:7px;flex-wrap:wrap}.reader select,.reader .stop{padding:0 6px;font-size:12px}.reader .listen{flex-basis:42px;height:42px}.voicename small{font-size:9px;letter-spacing:.06em}}
 
+.cast{border-top:1px solid var(--line);margin-top:24px}
+.cast dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 24px;margin:16px 0 0}
+.cast dt{font-size:15px;font-weight:700}
+.cast dd{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.cast small{color:#ff858d;font-size:11px;font-weight:600;margin-left:4px}
 </style>
 </head>
 <body><a class="skip" href="#fase-1">Salta ai film</a>
@@ -207,6 +212,108 @@ function formatStory(s){
  }
  flushList();flushTable();return '<div class="fullstory">'+out.join('')+'</div>';
 }
+const mainCast = {
+  'wolverine-origins': [
+    ['Hugh Jackman', 'Logan / Wolverine'],
+    ['Liev Schreiber', 'Victor Creed / Sabretooth'],
+    ['Rose Leslie', 'Rose', true],
+    ['Alice Parkinson', 'Elizabeth Howlett'],
+    ['Peter O’Brien', 'John Howlett']
+  ],
+  'captain-america': [
+    ['Chris Evans', 'Steve Rogers / Captain America'],
+    ['Hayley Atwell', 'Peggy Carter'],
+    ['Sebastian Stan', 'Bucky Barnes'],
+    ['Hugo Weaving', 'Johann Schmidt / Red Skull'],
+    ['Dominic Cooper', 'Howard Stark'],
+    ['Toby Jones', 'Arnim Zola']
+  ],
+  'x-men': [
+    ['James McAvoy', 'Charles Xavier / Professor X'],
+    ['Michael Fassbender', 'Erik Lehnsherr / Magneto'],
+    ['Jennifer Lawrence', 'Raven / Mystique'],
+    ['Hugh Jackman', 'Logan / Wolverine'],
+    ['Kevin Bacon', 'Sebastian Shaw'],
+    ['Rose Byrne', 'Moira MacTaggert']
+  ],
+  'x-men-2': [
+    ['James McAvoy', 'Charles Xavier / Professor X'],
+    ['Nicholas Hoult', 'Hank McCoy / Beast'],
+    ['Sophie Turner', 'Jean Grey'],
+    ['Tye Sheridan', 'Scott Summers / Cyclops'],
+    ['Shawn Ashmore', 'Bobby Drake / Iceman'],
+    ['Ben Hardy', 'Warren Worthington / Angel'],
+    ['Michael Fassbender', 'Erik Lehnsherr / Magneto'],
+    ['Jennifer Lawrence', 'Raven / Mystique']
+  ],
+  'black-panther': [
+    ['Atandwa Kani', 'T’Chaka / Black Panther'],
+    ['Andy Serkis', 'Ulysses Klaw'],
+    ['Angela Bassett', 'Ramonda'],
+    ['Sterling K. Brown', 'N’Jobu'],
+    ['Alexandra Shipp', 'Ororo Munroe / Storm'],
+    ['Denzel Whitaker', 'Zuri']
+  ],
+  'wolverine-journey': [
+    ['Hugh Jackman', 'Logan / Wolverine'],
+    ['Tao Okamoto', 'Mariko Yashida'],
+    ['Will Yun Lee', 'Kenuichio Harada / Silver Samurai'],
+    ['Rila Fukushima', 'Yukio'],
+    ['Hiroyuki Sanada', 'Shingen Yashida'],
+    ['Mackenyu', 'Shiro Yoshida / Sunfire', true]
+  ],
+  'x-men-apocalypse': [
+    ['James McAvoy', 'Charles Xavier / Professor X'],
+    ['Shawn Ashmore', 'Bobby Drake / Iceman'],
+    ['Oscar Isaac', 'En Sabah Nur / Apocalisse'],
+    ['Michael Fassbender', 'Erik Lehnsherr / Magneto'],
+    ['Tye Sheridan', 'Scott Summers / Cyclops'],
+    ['Sophie Turner', 'Jean Grey'],
+    ['Nicholas Hoult', 'Hank McCoy / Beast'],
+    ['Ben Hardy', 'Warren Worthington / Angel'],
+    ['Alexandra Shipp', 'Ororo Munroe / Storm'],
+    ['Olivia Munn', 'Psylocke'],
+    ['Mackenyu', 'Shiro Yoshida / Sunfire', true],
+    ['Hugh Jackman', 'Logan / Wolverine']
+  ],
+  'ant-man-wasp': [
+    ['Michael Douglas', 'Hank Pym / Ant-Man'],
+    ['Michelle Pfeiffer', 'Janet Van Dyne / Wasp'],
+    ['David Harbour', 'Alexei Shostakov / Red Guardian'],
+    ['Vladimir Mashkov', 'Generale Viktor Sokolov', true],
+    ['John Slattery', 'Howard Stark'],
+    ['Hayley Atwell', 'Peggy Carter'],
+    ['Wyatt Russell', 'John Walker']
+  ],
+  hawkeye: [
+    ['Jeremy Renner', 'Clint Barton / Hawkeye'],
+    ['Tony Dalton', 'Jacques Duquesne / Swordsman'],
+    ['Boyd Holbrook', 'Barney Barton', true],
+    ['Scoot McNairy', 'Daniel Mercer', true],
+    ['Thomas Kretschmann', 'Barone Wolfgang von Strucker']
+  ],
+  'captain-america-reborn': [
+    ['Chris Evans', 'Steve Rogers / Captain America'],
+    ['Jeremy Renner', 'Clint Barton / Hawkeye'],
+    ['Samuel L. Jackson', 'Nick Fury Jr.', true],
+    ['Thomas Kretschmann', 'Barone Wolfgang von Strucker'],
+    ['Toby Jones', 'Arnim Zola'],
+    ['Hayley Atwell', 'Peggy Carter'],
+    ['Clark Gregg', 'Phil Coulson'],
+    ['Cobie Smulders', 'Maria Hill'],
+    ['Carrie Coon', 'Monica Rappaccini', true]
+  ]
+};
+
+function renderCast(film) {
+  const cast = mainCast[film.id];
+  if (film.comingSoon || !film.story || !cast) return '';
+  const rows = cast.map(([actor, role, suggested]) =>
+    `<div><dt>${esc(actor)}${suggested ? ' <small>Proposta</small>' : ''}</dt><dd>${esc(role)}</dd></div>`
+  ).join('');
+  return `<section class="cast"><h4>Attori principali</h4><dl>${rows}</dl></section>`;
+}
+
 function openDetail(id) {
   if (current === id) return closeDetail();
   const f = allFilms.find(film => film.id === id);
@@ -217,7 +324,7 @@ function openDetail(id) {
   grid = document.querySelector(phase === 2 ? '#films2' : '#films');
   grid.after(detail);
   current = id;
-  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>Antagonisti</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div></dl>`}</article></div>${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;if (!f.comingSoon && f.story) {
+  grid.querySelectorAll('button').forEach(b=>{let selected=b.dataset.id===id;b.setAttribute('aria-expanded',String(selected));b.querySelector('.openline span').textContent=selected?'Chiudi scheda':'Apri scheda'});detail.innerHTML=`<button class="close" type="button" aria-label="Chiudi scheda">×</button><div class="detailgrid"><aside>${poster(f)}${f.source?`<a class="source" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Locandina di riferimento · fonte ↗</a>`:`<span class="source" style="text-decoration:none">${f.comingSoon ? "" : "Poster fornito dall’autore"}</span>`}</aside><article><div class="eyebrow">Fase ${phase} / Film ${num(entries.indexOf(f)+1)}</div><h3>${esc(f.title)}</h3>${f.comingSoon?`<div class="coming-soon"><strong>Coming soon</strong><p>${esc(f.teaser || 'Trama, personaggi e ambientazione ancora in fase di sviluppo.')}</p></div>`:`<h4>Ambientazione e anno</h4><p>${esc(f.setting)}</p><dl class="meta"><div><dt>Protagonisti</dt><dd>${esc(f.heroes)}</dd></div><div><dt>Personaggi secondari</dt><dd>${esc(f.support)}</dd></div><div><dt>Antagonisti</dt><dd>${esc(f.villains)}</dd></div><div><dt>Periodo</dt><dd>${esc(f.period)}</dd></div></dl>`}</article></div>${renderCast(f)}${f.comingSoon?'':`<section class="reading" aria-label="Trama e scena post-credit"><h4 class="readinglabel">La storia</h4>${formatStory(f.story)}${f.credits?`<div class="credit">${formatStory(f.credits)}</div>`:`<div class="credit"><h4>Scena post-credit</h4><p>Non presente nel testo fornito.</p></div>`}</section>`}`;if (!f.comingSoon && f.story) {
     disposeReader = setupReader(detail.querySelector('.reading'), f);
   }
   detail.hidden=false;detail.querySelector('.close').addEventListener('click',()=>closeDetail(true));detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
