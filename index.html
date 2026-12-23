@@ -76,7 +76,7 @@
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
 <script src="lettura.js?v=diego-2"></script>
-<script src="film-updates.js?v=reborn-antagonisti"></script>
+<script src="film-updates.js?v=black-widow-1995"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
 const films = [
@@ -172,6 +172,10 @@ const timelineEvents = [
     "Clint si mette sulle tracce dell’AIM. In un laboratorio segreto, il barone von Strucker scopre che i suoi scienziati hanno ricreato il Cubo Cosmico.",
     "Steve Rogers si risveglia e torna a combattere come Captain America. Con Clint Barton affronta l’A.I.M.",
     "Dopo la sconfitta dell’A.I.M., lo S.H.I.E.L.D. recupera il Cubo Cosmico e recluta Clint Barton."
+  ]],
+  ["1995", [
+    "In Russia, Clint Barton riceve l’ordine di eliminare Black Widow. I due finiscono per collaborare e ottengono la liberazione di Alexei Shostakov.",
+    "A Budapest le Vedove vengono liberate e la Red Room viene distrutta. Dreykov muore nell’esplosione e Natasha sceglie di entrare nello S.H.I.E.L.D."
   ]]
 ];
 
@@ -211,7 +215,7 @@ function formatStory(s){
   if(line.startsWith('- ')){flushTable();list.push(line.slice(2));continue;}
   if(raw.includes('\t')){flushList();table.push(raw.split('\t').map(x=>x.trim()));continue;}
   flushList();flushTable();
-  if(line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
+  if(line==='BLACK WIDOW WILL RETURN'||line==='TONY STARK WILL RETURN IN IRON MAN'||line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
   else if(heading.test(line)){let label=line.replace(/^ATTO\s+([IVX]+)\s*[—–-]\s*/,'Atto $1 — ').replace(/^Atto\s+([1-4])\s*[—–-]\s*/,(_,n)=>'Atto '+['','I','II','III','IV'][+n]+' — ').replace(/^FINALE\s*[—–-]\s*/,'Finale — ');out.push('<h5 class="storyheading"><strong>'+esc(label)+'</strong></h5>');}
   else{const dialogue=/^(?:[\wÀ-ÿ ]{1,35}:\s*«|«)/.test(line.replace(/\*\*/g,''));out.push('<p'+(dialogue?' class="storydialogue"':'')+'>'+esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>');}
  }
@@ -319,6 +323,18 @@ const mainCast = {
     ['Boyd Holbrook', 'Barney Barton', true],
     ['Scoot McNairy', 'Daniel Mercer', true],
     ['Thomas Kretschmann', 'Barone Wolfgang von Strucker']
+  ],
+  'black-widow': [
+    ['Scarlett Johansson', 'Natasha Romanoff / Black Widow'],
+    ['Jeremy Renner', 'Clint Barton / Hawkeye'],
+    ['Ray Winstone', 'Generale Dreykov'],
+    ['Scott Adkins', 'Taskmaster', true],
+    ['David Harbour', 'Alexei Shostakov / Red Guardian'],
+    ['Cobie Smulders', 'Maria Hill'],
+    ['Samuel L. Jackson', 'Nick Fury Jr.', true],
+    ['Vladimir Mashkov', 'Viktor Sokolov', true],
+    ['Robert Downey Jr.', 'Tony Stark'],
+    ['Leslie Bibb', 'Segretaria delle Stark Industries', true]
   ],
   'captain-america-reborn': [
     ['Chris Evans', 'Steve Rogers / Captain America'],
