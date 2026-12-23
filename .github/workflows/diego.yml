@@ -1,0 +1,44 @@
+name: Letture di Diego
+on:
+  push:
+    branches: [main]
+    paths: [index.html, film-updates.js, 'tools/**']
+  workflow_dispatch:
+concurrency:
+  group: letture-diego
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  voice:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install edge-tts==7.4.2 imageio-ffmpeg==0.8.2
+      - run: python tools/diego.py
+      - id: save
+        run: |
+          git add -- audio/diego
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aggiorna le narrazioni di Diego"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
