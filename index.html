@@ -133,6 +133,11 @@ function render() {
   document.querySelector('#filmCount').textContent = num(allFilms.length);
   document.querySelector('#sources').innerHTML=films.map(f=>f.source?`<li><a href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">${esc(f.sourceName)}</a></li>`:`<li>${esc(f.sourceName)}</li>`).join('')+'<li><a href="https://wallpapercrafter.com/1316007-hugh-jackman-origins-wolverine-x-men-2k.html" target="_blank" rel="noopener noreferrer">WallpaperCrafter — immagine di Wolverine nella home</a></li>';}
 const timelineEvents = [
+  ["Origini del Wakanda", [
+    "Migliaia di anni fa, un meteorite di vibranio cade in Africa e favorisce la nascita dell’Erba a Forma di Cuore.",
+    "Cinque tribù si contendono il territorio. Guidato dalla dea Bast, il primo Black Panther ne unisce quattro. I Jabari si ritirano sulle montagne.",
+    "Grazie al vibranio, il Wakanda sviluppa tecnologie avanzate e tiene segreta la propria esistenza."
+  ]],
   ["Antico Egitto", [
     "Una rivolta fa crollare la piramide durante il rituale di En Sabah Nur. Apocalisse entra in ibernazione."
   ]],
