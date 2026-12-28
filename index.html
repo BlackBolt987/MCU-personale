@@ -376,12 +376,13 @@ const mainCast = {
 function renderCast(film) {
   const cast = mainCast[film.id];
   if (film.comingSoon || !film.story || !cast) return '';
+  const versions = { 'mason-dye': 'ad795e0', 'james-marsden': 'young' };
   const rows = cast.map(([actor, role, suggested]) => {
     const slug = actor.toLowerCase().replace(/[.’]/g, '').replaceAll(' ', '-');
-    return `<div><dt><img src="cast/${slug}.jpg${slug === 'mason-dye' ? '?v=ad795e0' : ''}" alt="" width="96" height="96">${esc(actor)}</dt>
+    return `<div><dt><img src="cast/${slug}.jpg${versions[slug] ? '?v=' + versions[slug] : ''}" alt="" width="96" height="96">${esc(actor)}</dt>
       <dd>${esc(role)}${suggested ? '<small>Proposta</small>' : ''}</dd></div>`;
   }).join('');
-  return `<section class="cast"><h4>Cast</h4><dl>${rows}</dl><a href="https://www.tvmaze.com/" target="_blank" rel="noopener">Foto degli interpreti · TVmaze</a>${film.id === "ant-man-wasp" ? ' · <a href="https://ca.news.yahoo.com/stranger-things-alum-mason-dye-191240769.html" target="_blank" rel="noopener">Mason Dye · UPI</a>' : ""}</section>`;
+  return `<section class="cast"><h4>Cast</h4><dl>${rows}</dl><a href="https://www.tvmaze.com/" target="_blank" rel="noopener">Foto degli interpreti · TVmaze</a>${cast.some(([actor]) => actor === 'James Marsden') ? ' · <a href="https://www.imdb.com/media/rm1923389440/nm0005188" target="_blank" rel="noopener">James Marsden · IMDb</a>' : ''}${film.id === "ant-man-wasp" ? ' · <a href="https://ca.news.yahoo.com/stranger-things-alum-mason-dye-191240769.html" target="_blank" rel="noopener">Mason Dye · UPI</a>' : ""}</section>`;
 }
 
 function openDetail(id) {
