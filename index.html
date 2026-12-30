@@ -72,7 +72,7 @@
 <body><a class="skip" href="#fase-1">Salta ai film</a>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home" aria-label="MCU personale — Home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><nav class="navlinks" aria-label="Navigazione principale"><a href="#home" class="active">Home</a><a href="#fase-1">Fase 1</a><a href="#fase-2">Fase 2</a><a href="#cronologia">Cronologia</a></nav><span class="navbadge">Archivio narrativo</span></div></header>
 <main><section id="home" class="hero"><div class="heroart" aria-hidden="true"><div class="slice"><img src="https://wallpapercrafter.com/desktop5/1316007-hugh-jackman-origins-wolverine-x-men-2K.jpg" alt="" onerror="this.hidden=true"></div><div class="slice"><img src="https://artofthemovies.co.uk/cdn/shop/products/captain-america-the-first-avenger_d64ef9b9.jpg?v=1607014921&amp;width=1946" alt="" onerror="this.hidden=true"></div><div class="slice"><img src="https://image.tmdb.org/t/p/original/7R0hsOiICCevMoF2yI0tOAQeJVw.jpg" alt="" onerror="this.hidden=true"></div></div><div class="wrap heroin"><div class="eyebrow">Un universo alternativo • Archivio 001</div><h1>Un nuovo<em>universo.</em></h1><p>Prima dei grandi eroi, le origini. Dalla nascita di Wolverine alla guerra dei mutanti: un universo cinematografico Marvel riscritto da zero.</p><a class="cta" href="#fase-1">Esplora la fase 1 <span aria-hidden="true">↗</span></a><div class="heroindex"><span></span> VOL. 01 / LE ORIGINI</div></div></section>
-<div class="wrap stats"><div class="stat"><strong id="phaseCount">02</strong><small>Fasi<br>narrative</small></div><div class="stat"><strong id="filmCount">16</strong><small>Film<br>in archivio</small></div><div class="stat"><strong id="confirmedRange">1930–1995</strong><small>Arco temporale<br>confermato</small></div></div>
+<div class="wrap stats"><div class="stat"><strong id="phaseCount">02</strong><small>Fasi<br>narrative</small></div><div class="stat"><strong id="filmCount">16</strong><small>Film<br>in archivio</small></div><div class="stat"><strong id="confirmedRange">1930–1998</strong><small>Arco temporale<br>confermato</small></div></div>
 <section class="section wrap" id="fase-1"><div class="sectionhead"><div><div class="eyebrow">Capitolo 01 / La saga</div><h2>Fase <span style="color:var(--red)">1.</span></h2></div><p>Le origini dell'universo, la nascita dello S.H.I.E.L.D. e l'emergere dei mutanti. Seleziona un film per aprire il dossier completo.</p></div><div class="phasebar"><span class="activephase">Fase 1</span><span>Le origini</span><span class="count" id="countLabel">08 film</span></div><div class="films" id="films"></div><section id="dossier" class="detail" hidden aria-live="polite" aria-label="Scheda del film"></section><noscript>Per aprire le schede dei film, abilita JavaScript nel browser.</noscript></section>
 <section class="section wrap" id="fase-2">
   <div class="sectionhead">
@@ -85,7 +85,7 @@
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
 <script src="lettura.js?v=diego-2"></script>
-<script src="film-updates.js?v=iron-man-1995"></script>
+<script src="film-updates.js?v=hulk-1998"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
 const films = [
@@ -192,6 +192,14 @@ const timelineEvents = [
     "A Budapest le Vedove vengono liberate e la Red Room viene distrutta. Dreykov muore nell’esplosione e Natasha sceglie di entrare nello S.H.I.E.L.D.",
     "Rapito in Afghanistan dagli uomini di Mikhail Volkov, Tony Stark costruisce la Mark I con Ho Yinsen e fugge. Tornato negli Stati Uniti, realizza la Mark II.",
     "Anton Vanko si sacrifica per salvare il centro di ricerca delle Stark Industries. Tony si attribuisce il merito della vittoria e rivela di essere Iron Man. Nick Fury gli presenta un progetto dello S.H.I.E.L.D."
+  ]],
+  ["1996", [
+    "Bruce Banner salva un tecnico durante un esperimento e viene esposto alle radiazioni gamma. Si trasforma per la prima volta in Hulk e fugge. Il generale Ross ordina di eliminarlo."
+  ]],
+  ["1998", [
+    "Rintracciato in Brasile, Banner torna negli Stati Uniti. Dopo lo scontro con gli X-Men, Beast scopre che Bruce non possiede il gene X.",
+    "Emil Blonsky diventa Abomination. Hulk lo ferma a Harlem e Ross lo lascia fuggire. Quella notte, il sangue di Banner innesca la trasformazione di Samuel Sterns in The Leader.",
+    "In Canada, Bruce impara a convivere con Hulk e riesce ad aumentare volontariamente il proprio battito cardiaco."
   ]]
 ];
 
@@ -226,14 +234,14 @@ function closeDetail(focus=false){
   let prev=current;current=null;detail.hidden=true;grid.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-expanded','false');b.querySelector('.openline span').textContent='Apri scheda'});if(focus&&prev)grid.querySelector(`[data-id="${prev}"]`)?.focus();}
 function formatStory(s){
  const lines=s.split(/\r?\n/);const out=[];let list=[],table=[];
- const heading=/^(?:\d+\.\s|Atto\s|Finale(?:\s|$)|Epilogo$|Battaglia finale$|(?:(?:Prima|Seconda) scena|Scen[ae]) post-credit|Prima scena\s*[–—-])/i;
+ const heading=/^(?:\d+\.\s|Atto\s|Finale(?:\s|$)|Epilogo$|(?:Prologo|Epilogo)\s*[–—-]|Battaglia finale$|(?:(?:Prima|Seconda) scena|Scen[ae]) post-credit|Prima scena\s*[–—-])/i;
  const flushList=()=>{if(list.length){out.push('<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');list=[];}};
  const flushTable=()=>{if(table.length){out.push('<div class="storytablewrap"><table class="storytable"><thead><tr>'+table[0].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+table.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');table=[];}};
  for(const raw of lines){const line=raw.trim();if(!line){flushList();flushTable();continue;}
   if(line.startsWith('- ')){flushTable();list.push(line.slice(2));continue;}
   if(raw.includes('\t')){flushList();table.push(raw.split('\t').map(x=>x.trim()));continue;}
   flushList();flushTable();
-  if(line==='IRON MAN WILL RETURN'||line==='BLACK WIDOW WILL RETURN'||line==='TONY STARK WILL RETURN IN IRON MAN'||line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
+  if(line==='HULK WILL RETURN IN AVENGERS.'||line==='IRON MAN WILL RETURN'||line==='BLACK WIDOW WILL RETURN'||line==='TONY STARK WILL RETURN IN IRON MAN'||line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
   else if(heading.test(line)){let label=line.replace(/^ATTO\s+([IVX]+)\s*[—–-]\s*/,'Atto $1 — ').replace(/^Atto\s+([1-4])\s*[—–-]\s*/,(_,n)=>'Atto '+['','I','II','III','IV'][+n]+' — ').replace(/^FINALE\s*[—–-]\s*/,'Finale — ');out.push('<h5 class="storyheading"><strong>'+esc(label)+'</strong></h5>');}
   else{const dialogue=/^(?:[\wÀ-ÿ ]{1,35}:\s*«|«)/.test(line.replace(/\*\*/g,''));out.push('<p'+(dialogue?' class="storydialogue"':'')+'>'+esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>');}
  }
@@ -341,6 +349,20 @@ const mainCast = {
     ['Boyd Holbrook', 'Barney Barton', true],
     ['Scoot McNairy', 'Daniel Mercer', true],
     ['Thomas Kretschmann', 'Barone Wolfgang von Strucker']
+  ],
+  'hulk': [
+    ['Edward Norton', 'Bruce Banner / Hulk'],
+    ['Tim Roth', 'Emil Blonsky / Abomination'],
+    ['Liv Tyler', 'Betty Ross'],
+    ['William Hurt', 'Thaddeus Ross'],
+    ['Tim Blake Nelson', 'Samuel Sterns'],
+    ['James McAvoy', 'Charles Xavier / Professor X'],
+    ['Nicholas Hoult', 'Hank McCoy / Beast'],
+    ['James Marsden', 'Scott Summers / Cyclops'],
+    ['Sadie Sink', 'Jean Grey', true],
+    ['Hugh Jackman', 'Logan / Wolverine'],
+    ['Alexandra Shipp', 'Ororo Munroe / Storm'],
+    ['Daniel Cudmore', 'Colossus']
   ],
   'iron-man': [
     ['Robert Downey Jr.', 'Tony Stark / Iron Man'],
