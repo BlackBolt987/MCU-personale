@@ -52,7 +52,8 @@
 .cast dl{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 16px;margin:20px 0}
 .cast dl>div{flex:0 0 calc(25% - 12px);min-width:0;text-align:center;overflow-wrap:anywhere}
 .cast img{display:block;width:min(96px,100%);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:50%;margin:0 auto 10px;border:1px solid var(--line)}
-.cast img[src*="mark-ruffalo.jpg"]{object-position:center top}
+.cast .ruffalo{display:block;width:min(96px,100%);aspect-ratio:1;overflow:hidden;border-radius:50%;margin:0 auto 10px;border:1px solid var(--line)}
+.cast .ruffalo img{width:143%;max-width:none;aspect-ratio:auto;margin:0 0 0 -18%;border:0;border-radius:0}
 .cast dt{font-size:15px;font-weight:700}
 .cast dd{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .cast small{display:block;color:#ff858d;font-size:11px;font-weight:600;margin-top:4px}
@@ -407,7 +408,7 @@ function renderCast(film) {
   const versions = { 'mason-dye': 'ad795e0', 'james-marsden': 'young', 'mark-ruffalo': 'avengers-2012' };
   const rows = cast.map(([actor, role, suggested]) => {
     const slug = actor.toLowerCase().replace(/[.’]/g, '').replaceAll(' ', '-');
-    return `<div><dt><img src="cast/${slug}.jpg${versions[slug] ? '?v=' + versions[slug] : ''}" alt="" width="96" height="96">${esc(actor)}</dt>
+    return `<div><dt>${slug === 'mark-ruffalo' ? '<span class="ruffalo">' : ''}<img src="cast/${slug}.jpg${versions[slug] ? '?v=' + versions[slug] : ''}" alt="" width="96" height="96">${slug === 'mark-ruffalo' ? '</span>' : ''}${esc(actor)}</dt>
       <dd>${esc(role)}${suggested ? '<small>Proposta</small>' : ''}</dd></div>`;
   }).join('');
   return `<section class="cast"><h4>Cast</h4><dl>${rows}</dl><a href="https://www.tvmaze.com/" target="_blank" rel="noopener">Foto degli interpreti · TVmaze</a>${film.id === 'hulk' ? ' · <a href="https://commons.wikimedia.org/wiki/File:Mark_Ruffalo_at_the_Toronto_premiere_of_The_Avengers_(cropped).jpg">Mark Ruffalo · Tony Felgueiras, 2012 (ritaglio)</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>' : ''}${cast.some(([actor]) => actor === 'James Marsden') ? ' · <a href="https://www.imdb.com/media/rm1923389440/nm0005188" target="_blank" rel="noopener">James Marsden · IMDb</a>' : ''}${film.id === "ant-man-wasp" ? ' · <a href="https://ca.news.yahoo.com/stranger-things-alum-mason-dye-191240769.html" target="_blank" rel="noopener">Mason Dye · UPI</a>' : ""}</section>`;
