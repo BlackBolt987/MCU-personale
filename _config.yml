@@ -1,0 +1,5 @@
+exclude:
+  - audio/
+  - lettura.js
+  - tools/
+  - README.md
