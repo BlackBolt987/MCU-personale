@@ -1,5 +1,4 @@
 function setupReader(section, film) {
-  if (film.id === "hulk") return;
   const panel = document.createElement('div');
   panel.className = 'reader';
   section.querySelector('.readinglabel').after(panel);
