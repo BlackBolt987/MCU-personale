@@ -475,4 +475,4 @@ document.querySelectorAll('.films').forEach(container => {
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current&&!document.querySelector('dialog[open]'))closeDetail(true)});if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-20% 0px -55% 0px'});['home','fase-1','fase-2','personaggi','cronologia'].forEach(id=>obs.observe(document.getElementById(id)));}
 </script>
 <script src="profili.js"></script>
-<script src="personaggi.js"></script></body></html>
+<script src="personaggi.js?v=priorita-1"></script></body></html>

@@ -19,7 +19,40 @@
       p.actors.set(actor,suggested);
     }
   }
-  const people = [...entries.values()].sort((a,b)=>a.role.split(' / ').at(-1).localeCompare(b.role.split(' / ').at(-1),'it'));
+  // Ordine narrativo delle due fasi. I nuovi ruoli restano visibili in fondo.
+  const importance = [
+    "Logan / Wolverine", "Steve Rogers / Captain America", "Charles Xavier / Professor X",
+    "Clint Barton / Hawkeye", "Erik Lehnsherr / Magneto", "Natasha Romanoff / Black Widow",
+    "Tony Stark / Iron Man", "Bruce Banner / Hulk", "Thor Odinson",
+    "T’Chaka / Black Panther", "Hank Pym / Ant-Man", "Janet Van Dyne / Wasp",
+    "Jean Grey", "Scott Summers / Cyclops", "Bobby Drake / Iceman",
+    "Hank McCoy / Beast", "Raven / Mystique", "Ororo Munroe / Storm",
+    "Nick Fury Jr.", "Peggy Carter", "Howard Stark",
+    "Nick Fury Sr.", "Loki", "En Sabah Nur / Apocalisse",
+    "Alexei Shostakov / Red Guardian", "Arnim Zola", "Barone Wolfgang von Strucker",
+    "Taskmaster", "Monica Rappaccini", "Maria Hill",
+    "Phil Coulson", "Namor", "Shiro Yoshida / Sunfire",
+    "Warren Worthington / Angel", "Emma Frost", "Sebastian Shaw",
+    "Johann Schmidt / Red Skull", "Victor Creed / Sabretooth", "Jacques Duquesne / Swordsman",
+    "Anton Vanko / Crimson Dynamo", "Emil Blonsky / Abomination", "Thaddeus Ross",
+    "Betty Ross", "Jane Foster", "Odin",
+    "Pepper Potts", "James Rhodes", "Mariko Yashida",
+    "Psylocke", "Colossus", "Alex Summers / Havok",
+    "Moira MacTaggert", "Ulysses Klaw", "Kenuichio Harada / Silver Samurai",
+    "M.O.D.O.K.", "Samuel Sterns", "William Stryker",
+    "Bucky Barnes", "Yukio", "Kurt Wagner / Nightcrawler",
+    "Kitty Pryde", "Gambit", "Laufey",
+    "Erik Selvig", "Heimdall", "Lady Sif",
+    "Ho Yinsen", "Super-Adattoide", "John Walker",
+    "Ramonda", "Zuri", "Rose",
+    "Harry Leland", "Mastermind", "Shingen Yashida",
+    "Barney Barton", "Happy Hogan", "Volstagg",
+    "Fandral", "Hogun", "John Howlett",
+    "Elizabeth Howlett", "Frigga",
+  ];
+  const ranks = new Map(importance.map((name,index)=>[name,index]));
+  const rank = p => ranks.get(p.role) ?? importance.length;
+  const people = [...entries.values()].sort((a,b)=>rank(a)-rank(b));
   const actorImage = actor => 'cast/'+actor.toLowerCase().replace(/[.’]/g,'').replaceAll(' ','-')+'.jpg';
   const picture = p => p.art || actorImage(p.actors.keys().next().value);
   let page = 0;
@@ -32,6 +65,11 @@
     const q = normalize(search.value);
     const matches = people.filter(p => [p.role,...p.actors.keys()].some(s=>normalize(s).includes(q))
       && p.films.some(f=>(!phase.value || phaseOf(f)===+phase.value) && (!movie.value || movie.value===f.id)));
+    // Nel singolo film viene prima il protagonista di quella storia.
+    if (movie.value) {
+      const cast = mainCast[movie.value].map(([,role])=>role);
+      matches.sort((a,b)=>cast.indexOf(a.role)-cast.indexOf(b.role));
+    }
     const pages = Math.ceil(matches.length/size);
     nav.querySelector('span').textContent = matches.length === 1 ? '1 personaggio' : matches.length+' personaggi';
     nav.querySelector('b').textContent = pages ? (page+1)+' / '+pages : '–';
