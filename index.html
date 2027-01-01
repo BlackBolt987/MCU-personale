@@ -70,9 +70,10 @@
   .stat small{margin:0;overflow-wrap:anywhere}
 }
 </style>
+<link rel="stylesheet" href="personaggi.css">
 </head>
 <body><a class="skip" href="#fase-1">Salta ai film</a>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home" aria-label="MCU personale — Home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><nav class="navlinks" aria-label="Navigazione principale"><a href="#home" class="active">Home</a><a href="#fase-1">Fase 1</a><a href="#fase-2">Fase 2</a><a href="#cronologia">Cronologia</a></nav><span class="navbadge">Archivio narrativo</span></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home" aria-label="MCU personale — Home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><nav class="navlinks" aria-label="Navigazione principale"><a href="#home" class="active">Home</a><a href="#fase-1">Fase 1</a><a href="#fase-2">Fase 2</a><a href="#personaggi">Personaggi</a><a href="#cronologia">Cronologia</a></nav><span class="navbadge">Archivio narrativo</span></div></header>
 <main><section id="home" class="hero"><div class="heroart" aria-hidden="true"><div class="slice"><img src="https://wallpapercrafter.com/desktop5/1316007-hugh-jackman-origins-wolverine-x-men-2K.jpg" alt="" onerror="this.hidden=true"></div><div class="slice"><img src="https://artofthemovies.co.uk/cdn/shop/products/captain-america-the-first-avenger_d64ef9b9.jpg?v=1607014921&amp;width=1946" alt="" onerror="this.hidden=true"></div><div class="slice"><img src="https://image.tmdb.org/t/p/original/7R0hsOiICCevMoF2yI0tOAQeJVw.jpg" alt="" onerror="this.hidden=true"></div></div><div class="wrap heroin"><div class="eyebrow">Un universo alternativo • Archivio 001</div><h1>Un nuovo<em>universo.</em></h1><p>Prima dei grandi eroi, le origini. Dalla nascita di Wolverine alla guerra dei mutanti: un universo cinematografico Marvel riscritto da zero.</p><a class="cta" href="#fase-1">Esplora la fase 1 <span aria-hidden="true">↗</span></a><div class="heroindex"><span></span> VOL. 01 / LE ORIGINI</div></div></section>
 <div class="wrap stats"><div class="stat"><strong id="phaseCount">02</strong><small>Fasi<br>narrative</small></div><div class="stat"><strong id="filmCount">16</strong><small>Film<br>in archivio</small></div><div class="stat"><strong id="confirmedRange">1930–1999</strong><small>Arco temporale<br>confermato</small></div></div>
 <section class="section wrap" id="fase-1"><div class="sectionhead"><div><div class="eyebrow">Capitolo 01 / La saga</div><h2>Fase <span style="color:var(--red)">1.</span></h2></div><p>Le origini dell'universo, la nascita dello S.H.I.E.L.D. e l'emergere dei mutanti. Seleziona un film per aprire il dossier completo.</p></div><div class="phasebar"><span class="activephase">Fase 1</span><span>Le origini</span><span class="count" id="countLabel">08 film</span></div><div class="films" id="films"></div><section id="dossier" class="detail" hidden aria-live="polite" aria-label="Scheda del film"></section><noscript>Per aprire le schede dei film, abilita JavaScript nel browser.</noscript></section>
@@ -83,6 +84,20 @@
   </div>
   <div class="phasebar"><span class="activephase">Fase 2</span><span>La nascita dei Vendicatori</span><span class="count" id="countLabel2">08 film</span></div>
   <div class="films" id="films2"></div>
+</section>
+<section id="personaggi" class="section wrap" aria-labelledby="peopleTitle">
+  <div class="sectionhead">
+    <div><div class="eyebrow">Archivio / Fasi 01 e 02</div><h2 id="peopleTitle">Personaggi<span style="color:var(--red)">.</span></h2></div>
+    <p>Dal fumetto al cast. Scopri chi sono, come cambiano e in quali film si incrociano le loro storie.</p>
+  </div>
+  <div class="filters">
+    <input type="search" aria-label="Cerca per nome, alias o interprete" placeholder="Cerca nome, alias o interprete">
+    <select aria-label="Filtra per fase"><option value="">Tutte le fasi</option><option value="1">Fase 1</option><option value="2">Fase 2</option></select>
+    <select aria-label="Filtra per film"><option value="">Tutti i film</option></select>
+  </div>
+  <div class="peopleNav"><span aria-live="polite"></span><button aria-label="Pagina precedente">←</button><b></b><button aria-label="Pagina successiva">→</button></div>
+  <div class="portraits"></div>
+  <dialog aria-labelledby="roleTitle"></dialog>
 </section>
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
@@ -457,5 +472,7 @@ document.querySelectorAll('.films').forEach(container => {
     if (button) openDetail(button.dataset.id);
   });
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)closeDetail(true)});if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-20% 0px -55% 0px'});['home','fase-1','fase-2','cronologia'].forEach(id=>obs.observe(document.getElementById(id)));}
-</script></body></html>
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current&&!document.querySelector('dialog[open]'))closeDetail(true)});if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-20% 0px -55% 0px'});['home','fase-1','fase-2','personaggi','cronologia'].forEach(id=>obs.observe(document.getElementById(id)));}
+</script>
+<script src="profili.js"></script>
+<script src="personaggi.js"></script></body></html>

@@ -1,0 +1,44 @@
+#personaggi{padding-block:52px 80px;border-top:1px solid var(--line);color-scheme:dark}
+#peopleTitle{font-size:clamp(46px,7vw,100px)}
+.filters,.portraits{display:grid;gap:14px}
+.filters{grid-template-columns:2fr 1fr 1.4fr}
+.filters>* ,.peopleNav button,.portraits button,#personaggi dialog{border:1px solid #ffffff26;background:var(--panel);color:var(--text);min-width:0}
+.filters>*{padding:14px;font:600 14px var(--body);width:100%}
+.filters input::placeholder{color:var(--muted)}
+.peopleNav,.performer,.portraits button,.identity{display:flex;align-items:center;gap:14px}
+.peopleNav,#personaggi dialog h4,.portraits em,.identity a{font:800 11px var(--body);text-transform:uppercase;letter-spacing:.11em}
+.peopleNav{margin:18px 0;color:var(--muted)}
+.peopleNav span{margin-right:auto}
+.peopleNav button,#personaggi form button{width:42px;height:40px;font-size:22px}
+#personaggi button:disabled{opacity:.35;cursor:default}
+.portraits{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portraits button{padding:0;text-align:left;overflow:hidden;transition:border-color .2s}
+.portraits button:hover,.peopleNav button:enabled:hover{border-color:var(--red)}
+.portraits img{width:36%;height:100%;min-height:145px;max-height:175px;object-fit:cover;object-position:50% 25%;align-self:stretch}
+.portraits span{padding:12px 10px 12px 0;overflow-wrap:anywhere}
+.portraits strong,#roleTitle{font:800 clamp(22px,1.9vw,30px)/1 var(--display);text-transform:uppercase}
+.portraits small,.portraits em{display:block}
+.portraits small,.performer{color:#c6c7cf;margin-top:6px;font:600 13px var(--body)}
+.portraits em,.identity a{margin-top:16px;color:#ff737c;font-style:normal}
+.portraits p{grid-column:1/-1}
+body:has(#personaggi dialog[open]){overflow:hidden}
+#personaggi dialog{margin:auto;padding:0;width:min(670px,94vw);max-height:88dvh;overscroll-behavior:contain}
+#personaggi dialog::backdrop{background:#050608db}
+#personaggi form{position:sticky;top:10px;height:0;z-index:1;text-align:right;padding-right:10px}
+#personaggi form button{background:#101116;color:white;border:1px solid var(--line)}
+.identity{padding:32px;gap:26px;border-bottom:1px solid var(--line);background:linear-gradient(125deg,#382024,#141519 80%)}
+.identity>div:first-child{width:32%;flex:none}
+.comic{width:100%;max-height:245px;object-fit:contain;display:block}
+.identity a{display:block;text-align:center}
+#roleTitle{font-size:clamp(27px,4vw,47px);margin:14px 0 20px;overflow-wrap:anywhere}
+.performer img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.bio{padding:0 32px 32px}
+#personaggi .bio h4{margin:25px 0 7px;color:#ff737c}
+.bio p{margin:0;color:#dddde2;font:500 16px/1.65 var(--body)}
+.bio button{display:flex;align-items:center;width:100%;gap:16px;border:0;border-top:1px solid var(--line);padding:16px 0;text-align:left;background:none;color:white;font:700 15px var(--body)}
+.bio button small{color:var(--muted);min-width:125px}
+.bio button span{margin-left:auto}
+.bio button:hover{color:#ff737c}
+@media(max-width:1130px){.portraits{grid-template-columns:repeat(3,minmax(0,1fr))}.navbadge{display:none}}
+@media(max-width:850px){.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:14px}.filters{grid-template-columns:1fr 1.6fr}.filters input{grid-column:1/-1}}
+@media(max-width:685px){.navin{height:83px;flex-direction:column;justify-content:center;gap:9px}.brandtext{display:none}.navlinks{width:100%;justify-content:space-between;font-size:clamp(8px,2.4vw,11px);gap:3px;letter-spacing:.04em}.navin .brandmark{font-size:23px}.portraits,.filters{gap:9px}.portraits button{flex-direction:column;align-items:start;gap:0}.portraits img{width:100%;height:clamp(145px,44vw,235px);min-height:0;max-height:none}.portraits span{padding:14px}.identity{padding:50px 16px 20px;gap:16px}.bio{padding:0 18px 20px}.bio button small{min-width:75px}.filters>*{padding:12px 8px}.peopleNav{gap:8px}.performer{gap:7px}.performer img{width:32px;height:32px}}
