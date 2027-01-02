@@ -31,7 +31,7 @@ const profili = {
   "Steve Rogers / Captain America": {
     "skills": "Super soldato e combattente con lo scudo.",
     "personality": "Il suo senso di giustizia lo porta a difendere anche un nemico e a contestare le scelte dei superiori.",
-    "arc": "Combatte HYDRA e precipita nell’Artico per salvare migliaia di vite. Risvegliato nel 1993, affronta l’A.I.M. con Clint e trova una ragione per restare nella nuova epoca.",
+    "arc": "Combatte HYDRA e precipita nell’Artico per salvare migliaia di vite. Risvegliato nel 1993, affronta l’A.I.M. con Clint e trova una ragione per restare nella nuova epoca. Convince Fury a riunire gli Avengers e ne assume il comando a New York.",
     "art": "fumetti/6.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/149-captain-america.jpg"
   },
@@ -324,7 +324,7 @@ const profili = {
   "Clint Barton / Hawkeye": {
     "skills": "Arciere di precisione addestrato nel circo da Swordsman.",
     "personality": "La perdita del maestro lo rende diffidente. Con Steve e Natasha impara a fidarsi ancora.",
-    "arc": "Uccide Jacques per salvare Daniel. Dà la caccia all’A.I.M., entra nello S.H.I.E.L.D. e aiuta Natasha a liberare le Vedove.",
+    "arc": "Uccide Jacques per salvare Daniel. Dà la caccia all’A.I.M., entra nello S.H.I.E.L.D. e aiuta Natasha a liberare le Vedove. A New York guida i compagni dall’alto e disarma Loki con una freccia.",
     "art": "fumetti/53.webp",
     "source": "https://upload.wikimedia.org/wikipedia/en/1/1b/Hawkeye_%28circa_2022%29.webp"
   },
@@ -352,14 +352,14 @@ const profili = {
   "Thor Odinson": {
     "skills": "Principe di Asgard e signore del tuono, può impugnare Mjolnir solo se ne è degno.",
     "personality": "Impulsivo e orgoglioso, scopre il valore della responsabilità vivendo fra gli umani.",
-    "arc": "Esiliato senza ricordi, ritrova i poteri offrendosi al Destroyer. Salva Asgard con Loki, rifiuta il trono e cerca una via per rivedere Jane.",
+    "arc": "Esiliato senza ricordi, ritrova i poteri offrendosi al Destroyer. Salva Asgard con Loki, rifiuta il trono e cerca una via per rivedere Jane. A New York devia con Mjolnir l’energia del portale e riporta Loki e il Cubo ad Asgard.",
     "art": "fumetti/58.png",
     "source": "https://upload.wikimedia.org/wikipedia/en/1/1a/Thor_%28Marvel_Comics%29.png"
   },
   "Loki": {
     "skills": "Principe di Asgard e fratello di Thor, abile nel tessere alleanze segrete.",
     "personality": "Il bisogno di legittimazione lo spinge a manipolare chi ama.",
-    "arc": "Induce Thor ad attaccare Jotunheim, prende il trono durante il sonno di Odin e invia il Destroyer. Alla fine combatte accanto al fratello.",
+    "arc": "Induce Thor ad attaccare Jotunheim, prende il trono durante il sonno di Odin e invia il Destroyer. Alla fine combatte accanto al fratello. Si allea con Thanos e scatena l’invasione dei Chitauri. Sconfitto dagli Avengers, viene rinchiuso sull’Isola del Silenzio.",
     "art": "fumetti/59.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/414-loki.jpg"
   },
@@ -399,7 +399,7 @@ const profili = {
   "Erik Selvig": {
     "skills": "Astrofisico e collega di Jane Foster.",
     "personality": "Analitico, cerca una spiegazione comune per fenomeni apparentemente separati.",
-    "arc": "Collega l’arrivo di Thor a quello del martello. Aiuta a evacuare la città e accetta di studiare i mondi per lo S.H.I.E.L.D."
+    "arc": "Collega l’arrivo di Thor a quello del martello. Aiuta a evacuare la città e accetta di studiare i mondi per lo S.H.I.E.L.D. Loki lo costringe a costruire il portale dei Chitauri. Liberato dal controllo mentale, viene scagionato."
   },
   "Phil Coulson": {
     "skills": "Agente dello S.H.I.E.L.D. responsabile delle operazioni sul campo.",
@@ -411,7 +411,7 @@ const profili = {
   "Monica Rappaccini": {
     "skills": "Scienziata specializzata in tecnologie sperimentali e fonti energetiche.",
     "personality": "Ambiziosa, oltrepassa limiti etici pur di proseguire le sue ricerche.",
-    "arc": "Trasforma Tarleton in M.O.D.O.K. e ottiene un accordo con Fury. Studia poi Mjolnir e conserva i risultati dell’esperimento in cui Thor la salva.",
+    "arc": "Trasforma Tarleton in M.O.D.O.K. e ottiene un accordo con Fury. Studia poi Mjolnir e conserva i risultati dell’esperimento in cui Thor la salva. Ferita a morte da Loki, protegge gli agenti e rivela a Fury come disattivare il portale.",
     "art": "fumetti/67.webp",
     "source": "https://upload.wikimedia.org/wikipedia/en/1/1a/Monica_Rappaccini_%282011_Design%29.webp"
   },
@@ -446,7 +446,7 @@ const profili = {
   "Bruce Banner / Hulk": {
     "skills": "Scienziato esposto ai raggi gamma. Hulk possiede forza crescente e rigenerazione accelerata.",
     "personality": "Bruce teme di fare del male. Hulk reagisce alle minacce per proteggerlo.",
-    "arc": "Dopo due anni di fuga cerca una cura con Betty. Libera volontariamente Hulk per salvare Harlem, poi in Canada impara a convivere con lui.",
+    "arc": "Dopo due anni di fuga cerca una cura con Betty. Libera volontariamente Hulk per salvare Harlem, poi in Canada impara a convivere con lui. Reclutato per le sue conoscenze sulle radiazioni gamma, sceglie di trasformarsi a New York e immobilizza Loki.",
     "art": "fumetti/72.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/332-hulk.jpg"
   },
@@ -481,7 +481,7 @@ const profili = {
   "Tony Stark / Iron Man": {
     "skills": "Ingegnere e amministratore delle Stark Industries, creatore delle armature Mark I e II.",
     "personality": "Brillante e vanitoso, preferisce il riconoscimento pubblico alla verità.",
-    "arc": "Fugge dalla prigionia abbandonando Yinsen. Si attribuisce il merito del sacrificio di Vanko e rivela la propria identità. Fury gli presenta un progetto.",
+    "arc": "Fugge dalla prigionia abbandonando Yinsen. Si attribuisce il merito del sacrificio di Vanko e rivela la propria identità. Fury gli presenta un progetto. A New York rinuncia alla vendetta per stabilizzare la torre. Abbandona il commercio di armi e finanzia gli Avengers.",
     "art": "fumetti/77.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/346-iron-man.jpg"
   },
@@ -514,7 +514,7 @@ const profili = {
   "Nick Fury Jr.": {
     "skills": "Responsabile dello S.H.I.E.L.D. e reclutatore di agenti dotati di capacità fuori dal comune.",
     "personality": "Pragmatico, accetta compromessi che Steve giudica pericolosi.",
-    "arc": "Coinvolge Steve e Clint contro l’A.I.M., autorizza la liberazione di Alexei e si presenta a Tony con un progetto riservato.",
+    "arc": "Coinvolge Steve e Clint contro l’A.I.M., autorizza la liberazione di Alexei e si presenta a Tony con un progetto riservato. Con Hill impedisce un attacco nucleare su New York e affida a Steve il comando degli Avengers.",
     "art": "fumetti/82.png",
     "source": "https://upload.wikimedia.org/wikipedia/en/f/f4/Nick_Fury_II.png"
   },
@@ -528,7 +528,7 @@ const profili = {
   "Natasha Romanoff / Black Widow": {
     "skills": "Agente addestrata nella Red Room, esperta di infiltrazione e combattimento.",
     "personality": "Rivendica il diritto di scegliere e vuole restituirlo alle altre Vedove.",
-    "arc": "Liberata dal controllo chimico, collabora con Clint e Alexei contro Dreykov. Sceglie di costruirsi una nuova vita.",
+    "arc": "Liberata dal controllo chimico, collabora con Clint e Alexei contro Dreykov. Sceglie di costruirsi una nuova vita. Recluta Banner e usa lo scettro di Loki per chiudere il portale sopra New York.",
     "art": "fumetti/85.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/107-black-widow.jpg"
   },
@@ -542,14 +542,14 @@ const profili = {
   "Maria Hill": {
     "skills": "Agente dello S.H.I.E.L.D. esperta di intelligence e coordinamento a distanza.",
     "personality": "Precisa e previdente, conserva le prove e prepara le operazioni nei dettagli.",
-    "arc": "Neutralizza l’amplificatore dell’A.I.M. A Budapest analizza i documenti, rintraccia il laboratorio e guida l’infiltrazione nella Red Room.",
+    "arc": "Neutralizza l’amplificatore dell’A.I.M. A Budapest analizza i documenti, rintraccia il laboratorio e guida l’infiltrazione nella Red Room. Aiuta Fury a bloccare il decollo del velivolo incaricato di colpire New York con un missile nucleare.",
     "art": "fumetti/88.png",
     "source": "https://upload.wikimedia.org/wikipedia/en/7/7b/Mariahill.PNG"
   },
   "M.O.D.O.K.": {
     "skills": "George Tarleton, tecnico trasformato da Rappaccini in una mente di calcolo straordinaria.",
     "personality": "Il bisogno di libertà lo rende vulnerabile alle promesse di Zola.",
-    "arc": "Si ribella a Strucker. Steve gli fa capire di essere stato manipolato e lo convince a contribuire allo spegnimento del Cubo.",
+    "arc": "Si ribella a Strucker. Steve gli fa capire di essere stato manipolato e lo convince a contribuire allo spegnimento del Cubo. Sotto il controllo di Loki attacca l’Helicarrier e viene distrutto da Hulk.",
     "art": "fumetti/89.jpg",
     "source": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/463-modok.jpg"
   },

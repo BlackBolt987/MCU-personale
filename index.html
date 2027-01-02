@@ -102,7 +102,7 @@
 <section class="timeline" id="cronologia"><div class="wrap"><div class="eyebrow">Coordinate temporali</div><h2 id="timeline-title">La linea del tempo</h2><div class="timelinecontrols"><button type="button" id="timeline-prev" aria-controls="tracks">← Indietro</button><button type="button" id="timeline-next" aria-controls="tracks">Avanti →</button></div><div class="tracks" id="tracks" role="region" aria-labelledby="timeline-title" tabindex="0"></div></div></section></main>
 <footer class="footer"><div class="wrap footin"><a class="brand" href="#home"><span class="brandmark">MCU</span><span class="brandtext">Universo<br>personale</span></a><div><p>Archivio fan-made non ufficiale. Le trame appartengono al progetto narrativo personale; immagini e locandine appartengono ai rispettivi titolari e sono riferimenti visivi ai personaggi, non locandine ufficiali dei film riscritti.</p><details><summary>Fonti delle immagini e note editoriali</summary><ul id="sources"></ul><p>Alcune trame e scene post-credit sono documentate solo parzialmente nelle conversazioni accessibili. I poster di Black Panther e dei tre nuovi film sono incorporati nel sito. Le altre immagini sono caricate dai siti originali e richiedono una connessione internet. In caso di indisponibilità viene mostrato un segnaposto grafico.</p></details></div><a href="#home">Torna su ↑</a></div></footer>
 <script src="lettura.js?v=diego-3"></script>
-<script src="film-updates.js?v=thor-1999"></script>
+<script src="film-updates.js?v=avengers-1999"></script>
 <script>
 // ARCHIVIO: aggiungere o aggiornare una voce qui dopo l'approvazione dell'autore.
 const films = [
@@ -221,7 +221,11 @@ const timelineEvents = [
   ["1999", [
     "Thor rompe la pace con Jotunheim. Odin lo esilia sulla Terra, dove Jane Foster lo soccorre e lo S.H.I.E.L.D. ritrova Mjolnir.",
     "Thor si offre in sacrificio per salvare la cittadina dal Destroyer. Torna degno di impugnare Mjolnir e recupera i suoi poteri.",
-    "Thor e Loki salvano Asgard. Il Bifrost resta danneggiato e Thor rifiuta il trono. Sulla Terra, Coulson recluta Erik Selvig nello S.H.I.E.L.D."
+    "Thor e Loki salvano Asgard. Il Bifrost resta danneggiato e Thor rifiuta il trono. Sulla Terra, Coulson recluta Erik Selvig nello S.H.I.E.L.D.",
+    "Loki si allea con Thanos, ruba il Cubo Cosmico e prende il controllo di Selvig e M.O.D.O.K. Steve convince Fury a riunire gli Avengers.",
+    "Durante l’attacco all’Helicarrier, Monica Rappaccini salva gli agenti e rivela a Fury come chiudere il portale prima di morire.",
+    "I Chitauri invadono New York. Fury e Hill fermano l’attacco nucleare. Gli Avengers proteggono la città e Natasha chiude il portale con lo scettro di Loki.",
+    "Thor riporta Loki e il Cubo ad Asgard. Steve guida gli Avengers e Tony, che interrompe la produzione di armi, finanzia la squadra."
   ]]
 ];
 
@@ -263,7 +267,7 @@ function formatStory(s){
   if(line.startsWith('- ')){flushTable();list.push(line.slice(2));continue;}
   if(raw.includes('\t')){flushList();table.push(raw.split('\t').map(x=>x.trim()));continue;}
   flushList();flushTable();
-  if(line==='THOR WILL RETURN'||line==='HULK WILL RETURN IN AVENGERS.'||line==='IRON MAN WILL RETURN'||line==='BLACK WIDOW WILL RETURN'||line==='TONY STARK WILL RETURN IN IRON MAN'||line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
+  if(line==='THE AVENGERS WILL RETURN'||line==='THOR WILL RETURN'||line==='HULK WILL RETURN IN AVENGERS.'||line==='IRON MAN WILL RETURN'||line==='BLACK WIDOW WILL RETURN'||line==='TONY STARK WILL RETURN IN IRON MAN'||line==='CAPTAIN AMERICA WILL RETURN'||line==='BLACK PANTHER WILL RETURN'||line==='WOLVERINE WILL RETURN'||line==='X-MEN WILL RETURN'){out.push('<p class="returntitle"><strong>'+esc(line)+'</strong></p>');}
   else if(heading.test(line)){let label=line.replace(/^ATTO\s+([IVX]+)\s*[—–-]\s*/,'Atto $1 — ').replace(/^Atto\s+([1-4])\s*[—–-]\s*/,(_,n)=>'Atto '+['','I','II','III','IV'][+n]+' — ').replace(/^FINALE\s*[—–-]\s*/,'Finale — ');out.push('<h5 class="storyheading"><strong>'+esc(label)+'</strong></h5>');}
   else{const dialogue=/^(?:[\wÀ-ÿ ]{1,35}:\s*«|«)/.test(line.replace(/\*\*/g,''));out.push('<p'+(dialogue?' class="storydialogue"':'')+'>'+esc(line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>');}
  }
@@ -372,6 +376,20 @@ const mainCast = {
     ['Scoot McNairy', 'Daniel Mercer', true],
     ['Thomas Kretschmann', 'Barone Wolfgang von Strucker']
   ],
+  'avengers': [
+    ['Chris Evans', 'Steve Rogers / Captain America'],
+    ['Robert Downey Jr.', 'Tony Stark / Iron Man'],
+    ['Chris Hemsworth', 'Thor Odinson'],
+    ['Mark Ruffalo', 'Bruce Banner / Hulk'],
+    ['Scarlett Johansson', 'Natasha Romanoff / Black Widow'],
+    ['Jeremy Renner', 'Clint Barton / Hawkeye'],
+    ['Tom Hiddleston', 'Loki'],
+    ['Corey Stoll', 'M.O.D.O.K.'],
+    ['Samuel L. Jackson', 'Nick Fury Jr.', true],
+    ['Carrie Coon', 'Monica Rappaccini', true],
+    ['Stellan Skarsgård', 'Erik Selvig'],
+    ['Cobie Smulders', 'Maria Hill']
+  ],
   'thor': [
     ['Chris Hemsworth', 'Thor Odinson'],
     ['Tom Hiddleston', 'Loki'],
@@ -474,5 +492,5 @@ document.querySelectorAll('.films').forEach(container => {
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current&&!document.querySelector('dialog[open]'))closeDetail(true)});if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-20% 0px -55% 0px'});['home','fase-1','fase-2','personaggi','cronologia'].forEach(id=>obs.observe(document.getElementById(id)));}
 </script>
-<script src="profili.js"></script>
+<script src="profili.js?v=avengers-1999"></script>
 <script src="personaggi.js?v=priorita-1"></script></body></html>
